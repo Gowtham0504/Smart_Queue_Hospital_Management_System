@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Smart Queue Management System — Login to access the digital token kiosk or admin dashboard.">
+    <title>Smart Queue — Welcome</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%234f8cff'/><text x='50' y='62' text-anchor='middle' fill='white' font-size='50' font-weight='bold'>Q</text></svg>">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Landing Hero -->
+    <div class="landing-wrapper">
+
+        <!-- Floating particles background -->
+        <div class="landing-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <!-- Brand Header -->
+        <div class="landing-header">
+            <div class="landing-logo">
+                <i data-lucide="ticket" class="icon-white"></i>
+            </div>
+            <h1 class="landing-title">Smart Queue</h1>
+            <p class="landing-tagline">Digital Token Management System</p>
+        </div>
+
+        <!-- Role Selection Cards -->
+        <div class="landing-cards">
+            <!-- User Card -->
+            <div class="role-card" id="userCard" onclick="showLoginForm('user')">
+                <div class="role-card-glow user-glow"></div>
+                <div class="role-card-icon user-icon">
+                    <i data-lucide="user" style="width:36px;height:36px;"></i>
+                </div>
+                <h2 class="role-card-title">User</h2>
+                <p class="role-card-desc">Get your token &amp; track your position in the queue in real-time</p>
+                <div class="role-card-action">
+                    <span>Login as User</span>
+                    <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                </div>
+            </div>
+
+            <!-- Admin Card -->
+            <div class="role-card" id="adminCard" onclick="showLoginForm('admin')">
+                <div class="role-card-glow admin-glow"></div>
+                <div class="role-card-icon admin-icon">
+                    <i data-lucide="shield" style="width:36px;height:36px;"></i>
+                </div>
+                <h2 class="role-card-title">Admin</h2>
+                <p class="role-card-desc">Manage the queue, call tokens, view history &amp; analytics</p>
+                <div class="role-card-action">
+                    <span>Login as Admin</span>
+                    <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="landing-footer">
+            Smart Queue Management System &copy; 2026
+        </div>
+    </div>
+
+    <!-- Login Modal Overlay -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-modal">
+            <button class="login-close" onclick="hideLoginForm()">
+                <i data-lucide="x" style="width:20px;height:20px;"></i>
+            </button>
+
+            <div class="login-modal-icon" id="loginModalIcon">
+                <i data-lucide="user" style="width:32px;height:32px;"></i>
+            </div>
+            <h2 class="login-modal-title" id="loginModalTitle">User Login</h2>
+            <p class="login-modal-subtitle" id="loginModalSubtitle">Enter your credentials to access the token kiosk</p>
+
+            <form class="login-form" id="loginForm" onsubmit="return false;">
+                <div class="login-input-group">
+                    <span class="login-input-icon"><i data-lucide="user" style="width:18px;height:18px;"></i></span>
+                    <input type="text" id="loginUsername" placeholder="Username" autocomplete="off" required>
+                </div>
+                <div class="login-input-group">
+                    <span class="login-input-icon"><i data-lucide="lock" style="width:18px;height:18px;"></i></span>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+
+                <div class="login-error" id="loginError">
+                    <i data-lucide="alert-circle" style="width:14px;height:14px;"></i>
+                    <span id="loginErrorText">Invalid credentials</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary login-btn" id="loginBtn" onclick="handleLogin()">
+                    <i data-lucide="log-in" style="width:18px;height:18px;"></i>
+                    Sign In
+                </button>
+            </form>
+
+            <div class="login-hint">
+                <i data-lucide="info" style="width:14px;height:14px;"></i>
+                <span id="loginHintText">Demo: user / user123</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+{
+  "users": [
+    {
+      "id": "123b54e6-7e3a-45e5-9cf3-5b4c38a6bba6",
+      "name": "Walk-in",
+      "role": "user",
+      "createdAt": "2026-02-19T17:24:34.145Z"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "65489858-f0e2-4b1b-bf56-3c2e7601a842",
+      "tokenNumber": 1,
+      "userId": "123b54e6-7e3a-45e5-9cf3-5b4c38a6bba6",
+      "name": "Walk-in",
+      "status": "serving",
+      "createdAt": "2026-02-19T17:24:34.145Z",
+      "servedAt": "2026-02-19T17:25:19.933Z",
+      "completedAt": null
+    }
+  ],
+  "queueStatus": {
+    "currentToken": 1,
+    "nextTokenNumber": 2,
+    "totalServed": 0,
+    "avgServiceTime": 120,
+    "isActive": true,
+    "lastResetAt": "2026-02-19T17:18:28.263Z"
+  },
+  "queueHistory": [
+    {
+      "id": "7b3be636-d04b-43f8-b367-46482d2cf089",
+      "action": "token_generated",
+      "tokenNumber": 1,
+      "name": "Alice",
+      "performedBy": "user",
+      "timestamp": "2026-02-19T17:16:37.276Z"
+    },
+    {
+      "id": "73fbcbd4-041a-4ee3-b2c1-f84f85ebdf14",
+      "action": "token_generated",
+      "tokenNumber": 2,
+      "name": "Bob",
+      "performedBy": "user",
+      "timestamp": "2026-02-19T17:16:51.280Z"
+    },
+    {
+      "id": "ec08fca7-1a5f-4a42-b9fa-76fbbff4ada8",
+      "action": "token_generated",
+      "tokenNumber": 3,
+      "name": "Charlie",
+      "performedBy": "user",
+      "timestamp": "2026-02-19T17:16:55.351Z"
+    },
+    {
+      "id": "527b672e-779f-4a33-b581-faa64406779a",
+      "action": "called",
+      "tokenNumber": 1,
+      "name": "Alice",
+      "performedBy": "admin",
+      "timestamp": "2026-02-19T17:17:40.594Z"
+    },
+    {
+      "id": "9a652605-f947-477c-95c1-140a80cc8fbf",
+      "action": "reset",
+      "tokenNumber": null,
+      "name": null,
+      "performedBy": "admin",
+      "details": "Queue reset. 3 tokens archived.",
+      "timestamp": "2026-02-19T17:18:28.263Z"
+    },
+    {
+      "id": "d981fb9d-2da3-45e2-a38f-2f893a9cd3e8",
+      "action": "token_generated",
+      "tokenNumber": 1,
+      "name": "Walk-in",
+      "performedBy": "user",
+      "timestamp": "2026-02-19T17:24:34.145Z"
+    },
+    {
+      "id": "d023a7f1-7451-402b-98db-693223d54531",
+      "action": "called",
+      "tokenNumber": 1,
+      "name": "Walk-in",
+      "performedBy": "admin",
+      "timestamp": "2026-02-19T17:25:19.934Z"
+    }
+  ]
+}

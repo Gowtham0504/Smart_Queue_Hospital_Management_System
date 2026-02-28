@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Queue Admin Dashboard — Manage your queue, call tokens, and view history.">
+    <title>Admin Dashboard — Smart Queue</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%23f59e0b'/><text x='50' y='62' text-anchor='middle' fill='white' font-size='50' font-weight='bold'>A</text></svg>">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>
+        // Session guard — redirect to landing if not logged in
+        if (!sessionStorage.getItem('smartqueue_session')) { window.location.href = '/'; }
+    </script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-brand">
+                <div class="header-logo"
+                    style="background:linear-gradient(135deg, var(--accent-amber), var(--accent-red));">
+                    <i data-lucide="shield" class="icon-white"></i>
+                </div>
+                <div>
+                    <div class="header-title">Admin Dashboard</div>
+                    <div class="header-subtitle">Queue Management</div>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <div class="header-badge">
+                    <span class="dot"></span>
+                    <span>Live</span>
+                </div>
+                <a href="/user" class="nav-link"><i data-lucide="ticket" style="width:14px;height:14px;"></i> User
+                    View</a>
+                <button class="btn-logout"
+                    onclick="sessionStorage.removeItem('smartqueue_session');window.location.href='/';">
+                    <i data-lucide="log-out" style="width:14px;height:14px;"></i> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Reset Confirmation Modal -->
+    <div class="modal-overlay" id="resetModal">
+        <div class="modal">
+            <div class="modal-icon"><i data-lucide="alert-triangle"
+                    style="width:48px;height:48px;color:var(--accent-amber);"></i></div>
+            <div class="modal-title">Reset Queue?</div>
+            <div class="modal-message">This will clear all current tokens and reset the queue. All existing tokens will
+                be archived to history. This action cannot be undone.</div>
+            <div class="modal-actions">
+                <button class="btn-ghost" onclick="closeResetModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmReset()">
+                    <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
+                    Reset Queue
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+
+            <!-- Now Serving + Controls -->
+            <div class="now-serving" id="nowServing"
+                style="background:linear-gradient(135deg, rgba(251,191,36,0.08), rgba(248,113,113,0.05)); border-color:rgba(251,191,36,0.15);">
+                <div class="now-serving-label" style="color:var(--accent-amber);">Now Serving</div>
+                <div class="now-serving-number" id="nowServingNumber"
+                    style="background:linear-gradient(135deg, var(--accent-amber), var(--accent-red)); -webkit-background-clip:text; background-clip:text;">
+                    &mdash;</div>
+                <div class="now-serving-name" id="nowServingName">No token being served</div>
+                <div class="admin-controls">
+                    <button class="btn btn-success btn-lg" onclick="handleCallNext()" id="callNextBtn">
+                        <i data-lucide="skip-forward" style="width:20px;height:20px;"></i>
+                        Call Next Token
+                    </button>
+                    <button class="btn btn-danger" onclick="openResetModal()">
+                        <i data-lucide="refresh-ccw" style="width:16px;height:16px;"></i>
+                        Reset Queue
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="section-title"><i data-lucide="bar-chart-3" style="width:16px;height:16px;"></i> Queue Overview
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card blue">
+                    <div class="stat-icon"><i data-lucide="ticket" style="width:28px;height:28px;"></i></div>
+                    <div class="stat-value" id="statCurrentToken">0</div>
+                    <div class="stat-label">Current Token</div>
+                </div>
+                <div class="stat-card amber">
+                    <div class="stat-icon"><i data-lucide="hourglass" style="width:28px;height:28px;"></i></div>
+                    <div class="stat-value" id="statWaiting">0</div>
+                    <div class="stat-label">Waiting</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-icon"><i data-lucide="check-circle" style="width:28px;height:28px;"></i></div>
+                    <div class="stat-value" id="statServed">0</div>
+                    <div class="stat-label">Served Today</div>
+                </div>
+                <div class="stat-card purple">
+                    <div class="stat-icon"><i data-lucide="timer" style="width:28px;height:28px;"></i></div>
+                    <div class="stat-value" id="statAvgTime">2 min</div>
+                    <div class="stat-label">Avg. Service Time</div>
+                </div>
+            </div>
+
+            <!-- Two Column: Waiting List + History -->
+            <div class="admin-grid">
+                <!-- Waiting List -->
+                <div>
+                    <div class="section-title"><i data-lucide="clipboard-list" style="width:16px;height:16px;"></i>
+                        Waiting List</div>
+                    <div class="card" id="waitingListSection">
+                        <div class="empty-state">
+                            <div class="empty-state-icon"><i data-lucide="armchair" style="width:48px;height:48px;"></i>
+                            </div>
+                            <div class="empty-state-text">No one is waiting</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Queue History -->
+                <div>
+                    <div class="section-title"><i data-lucide="clock" style="width:16px;height:16px;"></i> Queue History
+                    </div>
+                    <div class="card history-section" id="historySection">
+                        <div class="empty-state">
+                            <div class="empty-state-icon"><i data-lucide="scroll" style="width:48px;height:48px;"></i>
+                            </div>
+                            <div class="empty-state-text">No history yet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            Smart Queue Management System &copy; 2026 — Admin Panel
+        </div>
+    </footer>
+
+    <script src="js/admin.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>
